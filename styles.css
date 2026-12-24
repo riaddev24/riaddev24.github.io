@@ -7,3 +7,48 @@ dialog{width:min(420px,calc(100% - 32px));border:1px solid var(--line);border-ra
 @media(max-width:760px){.wrap{width:calc(100% - 28px)}.nav{height:62px;gap:12px}.brand{font-size:21px}.brand-icon{width:35px;height:35px}.nav nav{gap:12px}.navlink{font-size:12px}.navlink.active:after{bottom:-12px}.hero{margin-top:14px;min-height:240px}.hero-content{padding:22px;width:65%}.hero p{font-size:15px}.hero-art{width:40%;opacity:.8}.prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.prayer-card{min-height:105px;padding:10px 4px}.prayer-card .time{font-size:20px}.panel{padding:16px}.next-panel{padding:13px 16px}.section{margin-top:24px}}
 @media(max-width:460px){.nav nav{gap:8px}.navlink:first-child{display:none}.brand{gap:5px;font-size:19px}.hero-content{width:78%;padding:18px}.hero-art{width:47%;opacity:.35}.hero h1{font-size:38px}.date-label{font-size:12px}.badge{font-size:11px}.section-head{align-items:flex-end}.prayer-card .time{font-size:18px}.next-info h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Theme, calendar controls, compass and remembrance */
+[hidden]{display:none!important}
+html[lang="ar"]{--next-label:"القادمة"}
+html[lang="fr"]{--next-label:"À venir"}
+html[lang="en"]{--next-label:"Next"}
+.prayer-card.current:after{content:var(--next-label)}
+.nav{height:auto;min-height:76px;gap:12px;flex-wrap:wrap;padding-block:10px}
+.nav nav{height:auto;gap:20px}
+.navlink.active:after{bottom:-8px}
+.calendar-switch,.counter-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.calendar-switch .secondary[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white}
+.calendar-switch .secondary:disabled{opacity:.5;cursor:not-allowed}
+.location-banner{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line);border-radius:15px;background:var(--white)}
+.location-banner .icon-button{margin-inline-start:auto}
+.check-label{display:flex;align-items:center;gap:8px}
+.check-label input{width:auto}
+.qibla-panel{gap:24px}
+.compass{height:150px;width:150px;background:repeating-conic-gradient(#a0b19b 0deg 1.5deg,transparent 1.5deg 15deg);border:2px solid #91a88d}
+.compass-ring{position:absolute;inset:19px;border:1px solid #9bb39b;border-radius:50%;background:var(--white)}
+.compass .north,.compass .south,.compass .east,.compass .west{position:absolute;z-index:2;font:700 12px Arial;color:var(--green)}
+.compass .north{top:2px;left:46%}.compass .south{bottom:2px;left:46%}
+.compass .east{right:5px;top:45%}.compass .west{left:4px;top:45%}
+.compass #needle{inset:auto;top:50%;left:50%;width:calc(100% - 42px);height:calc(100% - 42px);display:flex;justify-content:center;align-items:flex-start;font-size:22px;line-height:1;color:#b08235;z-index:3;transform:translate(-50%,-50%)}
+.compass-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;font-size:20px}
+.adhkar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.dhikr-card{border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--paper)}
+.dhikr-card h3{font-size:18px;margin:0 0 7px}
+.dhikr-card a{color:var(--green);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.dhikr-text{font-size:19px;line-height:1.9;margin:8px 0}
+html[dir="ltr"] .hero-art{left:auto;right:0}
+html[dir="ltr"] .month-nav .icon-button{transform:rotate(180deg)}
+footer [data-i18n]{color:var(--muted)}
+.counter-controls{margin-top:12px;font-size:14px}
+.counter-controls span{font-variant-numeric:tabular-nums;font-weight:700}
+html[data-theme="dark"]{color-scheme:dark;--ink:#e5efe7;--muted:#a6b9ab;--green:#83c5a2;--deep:#153a32;--paper:#10221d;--line:#334b40;--white:#192f26;background:var(--paper);color:var(--ink)}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .panel,html[data-theme="dark"] .prayer-card,html[data-theme="dark"] .icon-button,html[data-theme="dark"] .secondary,html[data-theme="dark"] dialog,html[data-theme="dark"] dialog input,html[data-theme="dark"] dialog select,html[data-theme="dark"] .result{background:var(--white);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .next-panel,html[data-theme="dark"] .badge,html[data-theme="dark"] th,html[data-theme="dark"] tr.today td{background:#223e30;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .brand,html[data-theme="dark"] .kicker{color:#c2d9c7}
+html[data-theme="dark"] .prayer-card.current{background:#285740;border-color:#47775b;color:white}
+html[data-theme="dark"] td,html[data-theme="dark"] th{border-color:var(--line)}
+html[data-theme="dark"] .primary,html[data-theme="dark"] .calendar-switch .secondary[aria-pressed="true"]{background:#286849;color:white;border-color:#47775b}
+html[data-theme="dark"] .icon-button:hover,html[data-theme="dark"] .secondary:hover{background:#294436}
+@media(max-width:760px){.nav{min-height:62px;gap:8px}.nav nav{order:3;width:100%;justify-content:center;gap:16px;padding-bottom:5px}.nav .brand{margin-inline-end:auto}.navlink.active:after{bottom:-4px}.adhkar-grid{grid-template-columns:1fr}}
+@media(max-width:460px){.navlink:first-child{display:flex}.nav nav{gap:12px}.qibla-panel{flex-wrap:wrap}.compass{height:125px;width:125px}.hero-content{width:78%}}

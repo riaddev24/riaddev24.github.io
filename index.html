@@ -24,21 +24,24 @@
   </script>
   <link rel="stylesheet" href="styles.css">
   <script defer src="prayers.js"></script>
+  <script defer src="i18n.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="صلاتي الآن، الرئيسية">
+      <a class="brand" href="#home" aria-label="صلاتي الآن، الرئيسية" data-label="home">
         <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M31 7a18 18 0 1 0 10 28A17 17 0 0 1 31 7Z" fill="currentColor"/><path d="m36 9 1.5 4.5L42 15l-4.5 1.5L36 21l-1.5-4.5L30 15l4.5-1.5Z" fill="currentColor"/></svg></span>
         <span dir="ltr">salati<span class="accent">4</span>now</span>
       </a>
-      <nav aria-label="القائمة الرئيسية">
-        <a class="navlink active" href="#home">الرئيسية</a>
-        <a class="navlink" href="#monthly">الجدول الشهري</a>
-        <a class="navlink" href="#qibla">القبلة</a>
+      <nav aria-label="القائمة الرئيسية" data-label="navigation">
+        <a class="navlink active" href="#home" data-i18n="home">الرئيسية</a>
+        <a class="navlink" href="#monthly" data-i18n="monthly">الجدول الشهري</a>
+        <a class="navlink" href="#qibla" data-i18n="qibla">القبلة</a>
+        <a class="navlink" href="#adhkar" data-i18n="adhkar">الأذكار</a>
       </nav>
-      <button class="icon-button" id="settingsOpen" aria-label="الإعدادات" title="الإعدادات">⚙</button>
+      <button class="icon-button" id="themeToggle" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button>
+      <button class="icon-button" id="settingsOpen" aria-label="الإعدادات" data-label="settings" title="الإعدادات">⚙</button>
     </div>
   </header>
   <main class="wrap" id="home">
@@ -65,54 +68,74 @@
         </svg>
       </div>
       <div class="hero-content">
-        <div class="eyebrow"><span class="spark">✦</span> مواقيت الصلاة اليومية</div>
-        <h1>صلاتك في وقتها</h1>
-        <p>مواقيت دقيقة حسب موقعك، في كل يوم.</p>
+        <div class="eyebrow"><span class="spark">✦</span> <span data-i18n="daily">مواقيت الصلاة اليومية</span></div>
+        <h1 data-i18n="hero">صلاتك في وقتها</h1>
+        <p data-i18n="intro">مواقيت حسب موقعك، في كل يوم.</p>
         <div class="location-row">
           <button id="locationOpen" class="location-button"><span aria-hidden="true">⌖</span> <span id="locationName">الرياض</span> <span class="chevron">⌄</span></button>
           <span id="dateLabel" class="date-label"></span>
         </div>
       </div>
     </section>
-    <section class="next-panel" aria-label="الصلاة القادمة">
-      <div class="next-info"><span class="pulse"></span><div><span class="muted">الصلاة القادمة</span><h2 id="nextName">جارٍ الحساب</h2></div></div>
-      <div class="countdown-wrap"><span class="muted">الوقت المتبقي</span><div id="countdown" dir="ltr">--:--:--</div></div>
+    <section class="next-panel" aria-label="الصلاة القادمة" data-label="nextPrayer">
+      <div class="next-info"><span class="pulse"></span><div><span class="muted" data-i18n="nextPrayer">الصلاة القادمة</span><h2 id="nextName">جارٍ الحساب</h2></div></div>
+      <div class="countdown-wrap"><span class="muted" data-i18n="remaining">الوقت المتبقي</span><div id="countdown" dir="ltr">--:--:--</div></div>
     </section>
+    <div id="autoLocationBanner" class="location-banner" hidden>
+      <span data-i18n="autoPrompt">يمكنك تفعيل تحديد موقعك تلقائيًا.</span>
+      <button id="autoLocationButton" class="secondary" data-i18n="enableLocation">تفعيل الموقع</button>
+      <button id="dismissLocation" class="icon-button" data-label="close" aria-label="إغلاق">×</button>
+    </div>
     <section class="section" aria-labelledby="todayHeading">
-      <div class="section-head"><div><span class="kicker">اليوم</span><h2 id="todayHeading">مواقيت الصلاة</h2></div><span id="methodLabel" class="badge"></span></div>
+      <div class="section-head"><div><span class="kicker" data-i18n="today">اليوم</span><h2 id="todayHeading" data-i18n="prayerTimes">مواقيت الصلاة</h2></div><span id="methodLabel" class="badge"></span></div>
       <div class="prayer-grid" id="prayerGrid"></div>
-      <p class="note">قد تختلف المواقيت قليلًا عن التقويم المحلي. تحقق من مسجدك عند الحاجة.</p>
+      <p class="note" data-i18n="accuracyNote">قد تختلف المواقيت قليلًا عن التقويم المحلي. تحقق من مسجدك عند الحاجة.</p>
     </section>
     <section class="section panel" id="monthly">
-      <div class="section-head"><div><span class="kicker">التقويم</span><h2>الجدول الشهري</h2></div><button id="exportCsv" class="secondary">تنزيل CSV</button></div>
+      <div class="section-head"><div><span class="kicker" data-i18n="calendar">التقويم</span><h2 data-i18n="monthly">الجدول الشهري</h2></div><button id="exportCsv" class="secondary" data-i18n="export">تنزيل CSV</button></div>
+      <div class="calendar-switch" role="group" data-label="calendar" aria-label="التقويم">
+        <button id="gregorianTab" class="secondary" data-i18n="gregorian">ميلادي</button>
+        <button id="hijriTab" class="secondary" data-i18n="hijri">هجري</button>
+      </div>
       <div class="month-nav"><button id="prevMonth" class="icon-button" aria-label="الشهر السابق">›</button><strong id="monthLabel"></strong><button id="nextMonth" class="icon-button" aria-label="الشهر التالي">‹</button></div>
-      <div class="table-scroll"><table><thead><tr><th>التاريخ</th><th>الفجر</th><th>الشروق</th><th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th></tr></thead><tbody id="monthBody"></tbody></table></div>
+      <div class="table-scroll"><table><thead><tr><th data-i18n="date">التاريخ</th><th data-i18n="fajr">الفجر</th><th data-i18n="sunrise">الشروق</th><th data-i18n="dhuhr">الظهر</th><th data-i18n="asr">العصر</th><th data-i18n="maghrib">المغرب</th><th data-i18n="isha">العشاء</th></tr></thead><tbody id="monthBody"></tbody></table></div>
     </section>
     <section class="section panel qibla-panel" id="qibla">
-      <div><span class="kicker">الاتجاه</span><h2>اتجاه القبلة</h2><p id="qiblaText"></p><p class="note">الزاوية من الشمال الجغرافي باتجاه عقارب الساعة.</p></div>
-      <div class="compass" aria-hidden="true"><span class="north">N</span><span id="needle">▲</span></div>
+      <div><span class="kicker" data-i18n="direction">الاتجاه</span><h2 data-i18n="qiblaTitle">اتجاه القبلة</h2><p id="qiblaText"></p><p class="note" data-i18n="compassNote">الزاوية من الشمال الجغرافي باتجاه عقارب الساعة. وجّه أعلى البوصلة نحو الشمال.</p></div>
+      <div class="compass" aria-hidden="true" dir="ltr"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><span class="compass-ring"></span><span id="needle">▲</span><span class="compass-center">🕋</span></div>
+    </section>
+    <section class="section panel" id="adhkar">
+      <div class="section-head"><div><span class="kicker" data-i18n="remembrance">الذكر</span><h2 data-i18n="adhkarTitle">أذكار الصباح والمساء</h2></div></div>
+      <div class="calendar-switch" role="group" data-label="adhkar" aria-label="الأذكار">
+        <button id="morningTab" class="secondary" data-i18n="morning">الصباح</button>
+        <button id="eveningTab" class="secondary" data-i18n="evening">المساء</button>
+      </div>
+      <p class="note" data-i18n="arabicTextNote">نصوص الأذكار بالعربية، مع روابط للمراجع.</p>
+      <div id="adhkarList" class="adhkar-grid"></div>
     </section>
   </main>
   <footer>
-    salati4now <span>•</span> مواقيت الصلاة والقبلة<br>
-    <small>تم تطوير الموقع بواسطة كريبي محمد رياض</small>
+    salati4now <span>•</span> <span data-i18n="footerTitle">مواقيت الصلاة والقبلة</span><br>
+    <small data-i18n="credit">تم تطوير الموقع بواسطة كريبي محمد رياض</small>
   </footer>
   <dialog id="locationDialog">
-    <form method="dialog" class="dialog-head"><h2>اختيار الموقع</h2><button class="icon-button" aria-label="إغلاق">×</button></form>
-    <button id="geoButton" class="primary">استخدم موقعي الحالي</button>
-    <label for="citySearch">ابحث عن مدينة</label>
-    <input id="citySearch" placeholder="مثال: مكة أو القاهرة" autocomplete="off">
-    <button id="searchButton" class="secondary">بحث</button>
+    <form method="dialog" class="dialog-head"><h2 data-i18n="chooseLocation">اختيار الموقع</h2><button class="icon-button" data-label="close" aria-label="إغلاق">×</button></form>
+    <button id="geoButton" class="primary" data-i18n="useLocation">استخدم موقعي الحالي</button>
+    <label for="citySearch" data-i18n="searchCity">ابحث عن مدينة</label>
+    <input id="citySearch" placeholder="مثال: مكة أو القاهرة" data-placeholder="cityPlaceholder" autocomplete="off">
+    <button id="searchButton" class="secondary" data-i18n="search">بحث</button>
     <div id="cityResults" class="results"></div>
     <p id="locationStatus" class="note" role="status"></p>
   </dialog>
   <dialog id="settingsDialog">
-    <form method="dialog" class="dialog-head"><h2>الإعدادات</h2><button class="icon-button" aria-label="إغلاق">×</button></form>
-    <label for="method">طريقة الحساب</label><select id="method"></select>
-    <label for="madhab">حساب العصر</label><select id="madhab"><option value="1">الشافعي والمالكي والحنبلي</option><option value="2">الحنفي</option></select>
-    <label for="format">نظام الوقت</label><select id="format"><option value="24">24 ساعة</option><option value="12">12 ساعة</option></select>
-    <label for="highLat">المناطق ذات خطوط العرض العالية</label><select id="highLat"><option value="angle">نسبة زاوية الشفق</option><option value="middle">منتصف الليل</option><option value="seventh">سُبع الليل</option></select>
-    <button id="saveSettings" class="primary">حفظ الإعدادات</button>
+    <form method="dialog" class="dialog-head"><h2 data-i18n="settings">الإعدادات</h2><button class="icon-button" data-label="close" aria-label="إغلاق">×</button></form>
+    <label for="language" data-i18n="language">اللغة</label><select id="language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
+    <label for="method" data-i18n="method">طريقة الحساب</label><select id="method"></select>
+    <label for="madhab" data-i18n="madhab">حساب العصر</label><select id="madhab"><option value="1" data-i18n="standard">الشافعي والمالكي والحنبلي</option><option value="2" data-i18n="hanafi">الحنفي</option></select>
+    <label for="format" data-i18n="timeFormat">نظام الوقت</label><select id="format"><option value="24" data-i18n="hours24">24 ساعة</option><option value="12" data-i18n="hours12">12 ساعة</option></select>
+    <label for="highLat" data-i18n="highLatitude">المناطق ذات خطوط العرض العالية</label><select id="highLat"><option value="angle" data-i18n="angle">نسبة زاوية الشفق</option><option value="middle" data-i18n="middle">منتصف الليل</option><option value="seventh" data-i18n="seventh">سُبع الليل</option></select>
+    <label class="check-label"><input type="checkbox" id="autoLocation"> <span data-i18n="autoLocation">تحديد الموقع تلقائيًا عند السماح</span></label>
+    <button id="saveSettings" class="primary" data-i18n="save">حفظ الإعدادات</button>
   </dialog>
 </body>
 </html>
