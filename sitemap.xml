@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://riaddev24.github.io/</loc>
-  </url>
+  <url><loc>https://riaddev24.github.io/</loc></url>
+  <url><loc>https://riaddev24.github.io/cities.html</loc></url>
+  <url><loc>https://riaddev24.github.io/cities/riyadh.html</loc></url>
+  <url><loc>https://riaddev24.github.io/cities/makkah.html</loc></url>
+  <url><loc>https://riaddev24.github.io/cities/cairo.html</loc></url>
+  <url><loc>https://riaddev24.github.io/cities/algiers.html</loc></url>
+  <url><loc>https://riaddev24.github.io/cities/rabat.html</loc></url>
+  <url><loc>https://riaddev24.github.io/cities/tunis.html</loc></url>
+  <url><loc>https://riaddev24.github.io/cities/paris.html</loc></url>
+  <url><loc>https://riaddev24.github.io/cities/london.html</loc></url>
+  <url><loc>https://riaddev24.github.io/about.html</loc></url>
+  <url><loc>https://riaddev24.github.io/privacy.html</loc></url>
+  <url><loc>https://riaddev24.github.io/guide.html</loc></url>
+  <url><loc>https://riaddev24.github.io/calendar.html</loc></url>
+  <url><loc>https://riaddev24.github.io/adhkar.html</loc></url>
 </urlset>

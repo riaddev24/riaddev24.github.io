@@ -70,6 +70,13 @@
   const storedLoc = read("salati.location", cities[0]);
   let loc = validLoc(storedLoc) ? storedLoc : cities[0];
   let settings = {...defaults, ...read("salati.settings", {})};
+  const requestedCity = typeof SalatiCities !== "undefined" && SalatiCities.find(c => c.slug === new URLSearchParams(window.location?.search || "").get("city"));
+  if (requestedCity) {
+    loc = requestedCity;
+    settings.autoLocation = false;
+    save("salati.location", loc);
+    save("salati.settings", settings);
+  }
   if (!PrayerCalc.methods[settings.method]) settings.method = defaults.method;
   if (!["1","2"].includes(settings.madhab)) settings.madhab = "1";
   if (!["12","24"].includes(settings.format)) settings.format = "24";

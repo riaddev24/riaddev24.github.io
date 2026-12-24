@@ -23,7 +23,9 @@
     {"@context":"https://schema.org","@type":"WebSite","name":"salati4now","alternateName":"صلاتي الآن","url":"https://riaddev24.github.io/","inLanguage":"ar"}
   </script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
   <script defer src="prayers.js"></script>
+  <script defer src="city-data.js"></script>
   <script defer src="i18n.js"></script>
   <script defer src="adhkar.js"></script>
   <script defer src="app.js"></script>
@@ -119,9 +121,16 @@
       </div>
       <div id="adhkarList" class="adhkar-list"></div>
     </section>
+    <section class="section panel"><h2 data-i18n="explore">استكشف الموقع</h2><div class="guide-grid">
+      <a class="guide-card" href="cities.html"><strong data-i18n="cityGuide">مواقيت حسب المدينة</strong><span data-i18n="cityGuideDesc">اختر مدينة لعرض مواقيتها</span></a>
+      <a class="guide-card" href="adhkar.html"><strong data-i18n="adhkarGuideTitle">الأذكار ومراجعها</strong><span data-i18n="adhkarGuideDesc">قراءة أذكار الصباح والمساء</span></a>
+      <a class="guide-card" href="calendar.html"><strong data-i18n="calendarGuide">التقويم الهجري والميلادي</strong><span data-i18n="monthly">الجدول الشهري</span></a>
+      <a class="guide-card" href="guide.html"><strong data-i18n="calculationGuide">دليل حساب المواقيت</strong><span data-i18n="settings">شرح الإعدادات</span></a>
+    </div></section>
   </main>
   <footer>
     salati4now <span>•</span> <span data-i18n="footerTitle">مواقيت الصلاة والقبلة</span><br>
+    <div><a href="about.html" data-i18n="aboutPage">من نحن</a> · <a href="privacy.html" data-i18n="privacyPage">الخصوصية</a> · <a href="cities.html" data-i18n="citiesPage">المدن</a></div>
     <small data-i18n="credit">تم تطوير الموقع بواسطة كريبي محمد رياض</small>
   </footer>
   <dialog id="locationDialog">
