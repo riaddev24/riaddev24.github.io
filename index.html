@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="prayers.js"></script>
   <script defer src="i18n.js"></script>
+  <script defer src="adhkar.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -110,8 +111,13 @@
         <button id="morningTab" class="secondary" data-i18n="morning">الصباح</button>
         <button id="eveningTab" class="secondary" data-i18n="evening">المساء</button>
       </div>
-      <p class="note" data-i18n="arabicTextNote">نصوص الأذكار بالعربية، مع روابط للمراجع.</p>
-      <div id="adhkarList" class="adhkar-grid"></div>
+      <p class="note" data-i18n="adhkarGuide">اختر الصباح أو المساء، ثم سجّل كل قراءة بالزر أسفل الذكر.</p>
+      <div class="adhkar-progress">
+        <span id="adhkarProgressText" aria-live="polite"></span>
+        <progress id="adhkarProgress" max="6" value="0"></progress>
+        <button id="nextDhikr" class="secondary" data-i18n="nextDhikr">الذكر التالي</button>
+      </div>
+      <div id="adhkarList" class="adhkar-list"></div>
     </section>
   </main>
   <footer>

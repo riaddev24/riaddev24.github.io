@@ -157,6 +157,7 @@
       lastDay = date.join("-");
       renderDay(date);
       renderMonth();
+      renderAdhkar();
     }
     const upcoming = prayers.map(k => ({key:k, ms:cachedTimes[k]}))
       .filter(x => x.ms !== null && x.ms > now).sort((a,b) => a.ms-b.ms)[0]
@@ -218,44 +219,98 @@
   for (const [id,mode] of [["gregorianTab","gregory"],["hijriTab","hijri"]]) {
     $(id).addEventListener("click", () => { calendarMode = mode; monthOffset = 0; renderMonth(); });
   }
-  const adhkarCounts = {};
+  let dhikrProgress = read("salati.adhkarProgress", {});
+  function ensureDhikrDay() {
+    const day = PrayerCalc.dateParts(Date.now(),loc.zone).join("-");
+    if (!dhikrProgress || dhikrProgress.day !== day ||
+        !dhikrProgress.morning || !dhikrProgress.evening) {
+      dhikrProgress = {day, morning:{}, evening:{}};
+    }
+  }
+  function readingCount(entry) {
+    const n = Number(dhikrProgress[adhkarMode][entry.key]) || 0;
+    return Math.max(0,Math.min(entry.count || 1,Math.floor(n)));
+  }
+  function updateDhikrSummary() {
+    const done = SalatiAdhkar.filter(e => readingCount(e) >= (e.count || 1)).length;
+    $("adhkarProgress").max = SalatiAdhkar.length;
+    $("adhkarProgress").value = done;
+    $("adhkarProgress").setAttribute("aria-label",tr("progressLabel"));
+    $("adhkarProgressText").textContent = tr("progressLabel") + " · " + done + " / " + SalatiAdhkar.length;
+    $("nextDhikr").disabled = done === SalatiAdhkar.length;
+  }
   function renderAdhkar() {
+    ensureDhikrDay();
     const morning = adhkarMode === "morning";
-    const entries = [
-      {key:"ikhlas", target:3, url:"https://quran.com/112"},
-      {key:"falaq", target:3, url:"https://quran.com/113"},
-      {key:"nas", target:3, url:"https://quran.com/114"},
-      {key:morning?"morningDua":"eveningDua", target:1,
-       text:morning?"اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور":"اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير",
-       url:morning?"https://sunnah.com/abudawud:5068":"https://sunnah.com/ibnmajah:3868"},
-      {key:"tasbih", target:100, text:"سبحان الله وبحمده", url:"https://sunnah.com/muslim:2692"}
-    ];
     $("morningTab").setAttribute("aria-pressed",String(morning));
     $("eveningTab").setAttribute("aria-pressed",String(!morning));
     const list = $("adhkarList"); list.replaceChildren();
-    for (const entry of entries) {
-      const id = adhkarMode + ":" + entry.key;
-      const card = document.createElement("article"); card.className = "dhikr-card";
-      const heading = document.createElement("h3"); heading.textContent = tr(entry.key); card.append(heading);
-      if (entry.text) {
-        const text = document.createElement("p"); text.className = "dhikr-text"; text.lang = "ar"; text.dir = "rtl"; text.textContent = entry.text; card.append(text);
+    for (const [index,entry] of SalatiAdhkar.entries()) {
+      const card = document.createElement("article"); card.className = "dhikr-reading"; card.id = "dhikr-" + entry.key; card.tabIndex = -1;
+      const head = document.createElement("div"); head.className = "dhikr-heading";
+      const heading = document.createElement("h3");
+      heading.textContent = (index+1) + ". " + tr(entry.key === "periodDua" ? (morning?"morningDua":"eveningDua") : entry.key);
+      head.append(heading);
+      const state = document.createElement("span"); state.className = "dhikr-state"; head.append(state); card.append(head);
+      const body = document.createElement("div"); body.className = "dhikr-body"; body.lang = "ar"; body.dir = "rtl";
+      if (entry.verses) {
+        const basmala = document.createElement("p"); basmala.className = "basmala"; basmala.textContent = tr("basmala"); body.append(basmala);
+        const verses = document.createElement("p"); verses.className = "verse-text";
+        const digits = new Intl.NumberFormat("ar");
+        verses.textContent = entry.verses.map((v,i) => v + " ﴿" + digits.format(i+1) + "﴾").join(" ");
+        body.append(verses);
+      } else {
+        const text = document.createElement("p"); text.className = "dhikr-text";
+        text.textContent = entry.key === "periodDua" ? entry[adhkarMode] : entry.text; body.append(text);
       }
-      const link = document.createElement("a"); link.href = entry.url; link.target = "_blank"; link.rel = "noopener noreferrer";
-      link.textContent = tr(entry.text ? "source" : "readSource"); card.append(link);
+      card.append(body);
+      const refs = document.createElement("div"); refs.className = "dhikr-refs";
+      const link = document.createElement("a");
+      link.href = entry.key === "periodDua" ? (morning?entry.urlMorning:entry.urlEvening) : entry.url;
+      link.textContent = entry.key === "periodDua" ? (morning?entry.sourceMorning:entry.sourceEvening) : entry.source;
+      link.target = "_blank"; link.rel = "noopener noreferrer"; refs.append(link);
+      if (entry.countSource) {
+        const evidence = document.createElement("a"); evidence.href = entry.countSource; evidence.target = "_blank";
+        evidence.rel = "noopener noreferrer"; evidence.textContent = tr("countEvidence"); refs.append(evidence);
+      }
+      card.append(refs);
+      if (entry.count === null) {
+        const note = document.createElement("p"); note.className = "note"; note.textContent = tr("countUnspecified"); card.append(note);
+      }
       const controls = document.createElement("div"); controls.className = "counter-controls";
-      const count = document.createElement("span"); count.dir = "ltr"; count.textContent = (adhkarCounts[id] || 0) + " / " + entry.target;
-      const button = document.createElement("button"); button.className = "secondary"; button.textContent = tr("count");
-      button.addEventListener("click", () => {
-        adhkarCounts[id] = Math.min(entry.target,(adhkarCounts[id] || 0)+1);
-        count.textContent = adhkarCounts[id] + " / " + entry.target;
-        button.disabled = adhkarCounts[id] === entry.target;
-      });
-      button.disabled = (adhkarCounts[id] || 0) >= entry.target;
+      const count = document.createElement("span"); count.className = "reading-count"; count.dir = "ltr";
+      count.hidden = entry.count === null;
+      const button = document.createElement("button"); button.className = "primary";
       const reset = document.createElement("button"); reset.className = "secondary"; reset.textContent = tr("reset");
-      reset.addEventListener("click", () => { adhkarCounts[id] = 0; count.textContent = "0 / " + entry.target; button.disabled = false; });
-      controls.append(count,button,reset); card.append(controls); list.append(card);
+      function updateCard() {
+        const n = readingCount(entry), target = entry.count || 1, done = n >= target;
+        count.textContent = n + " / " + target;
+        state.textContent = done ? tr("complete") : entry.count === null ? tr("readSource") : tr("readCount");
+        card.classList.toggle("finished",done);
+        button.textContent = tr(done ? "complete" : entry.count === null ? "markRead" : "recordReading");
+        button.disabled = done; reset.hidden = n === 0;
+      }
+      button.addEventListener("click", () => {
+        ensureDhikrDay();
+        dhikrProgress[adhkarMode][entry.key] = Math.min(entry.count || 1,readingCount(entry)+1);
+        save("salati.adhkarProgress",dhikrProgress); updateCard(); updateDhikrSummary();
+      });
+      reset.addEventListener("click", () => {
+        dhikrProgress[adhkarMode][entry.key] = 0;
+        save("salati.adhkarProgress",dhikrProgress); updateCard(); updateDhikrSummary();
+      });
+      updateCard(); controls.append(count,button,reset); card.append(controls); list.append(card);
     }
+    updateDhikrSummary();
   }
+  $("nextDhikr").addEventListener("click", () => {
+    ensureDhikrDay();
+    const next = SalatiAdhkar.find(e => readingCount(e) < (e.count || 1));
+    if (next) {
+      const card = $("dhikr-" + next.key);
+      if (card) { card.scrollIntoView({block:"start",behavior:"smooth"}); card.focus({preventScroll:true}); }
+    }
+  });
   for (const [id,mode] of [["morningTab","morning"],["eveningTab","evening"]]) {
     $(id).addEventListener("click", () => { adhkarMode = mode; renderAdhkar(); });
   }

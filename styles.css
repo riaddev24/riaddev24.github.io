@@ -52,3 +52,27 @@ html[data-theme="dark"] .primary,html[data-theme="dark"] .calendar-switch .secon
 html[data-theme="dark"] .icon-button:hover,html[data-theme="dark"] .secondary:hover{background:#294436}
 @media(max-width:760px){.nav{min-height:62px;gap:8px}.nav nav{order:3;width:100%;justify-content:center;gap:16px;padding-bottom:5px}.nav .brand{margin-inline-end:auto}.navlink.active:after{bottom:-4px}.adhkar-grid{grid-template-columns:1fr}}
 @media(max-width:460px){.navlink:first-child{display:flex}.nav nav{gap:12px}.qibla-panel{flex-wrap:wrap}.compass{height:125px;width:125px}.hero-content{width:78%}}
+
+.adhkar-progress{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.adhkar-progress span{font-size:14px;font-weight:700}
+.adhkar-progress progress{flex:1;min-width:80px;height:12px;accent-color:var(--green)}
+.adhkar-list{display:grid;gap:16px;max-width:850px;margin:18px auto 0}
+.dhikr-reading{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);background:var(--paper);scroll-margin-top:16px}
+.dhikr-reading.finished{border-color:#598a68}
+.dhikr-reading:focus{outline:2px solid var(--gold);outline-offset:3px}
+.dhikr-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dhikr-heading h3{font-size:clamp(19px,2.5vw,24px);margin:0}
+.dhikr-state{border:1px solid var(--line);border-radius:24px;padding:3px 11px;font-size:13px;color:var(--muted)}
+.finished .dhikr-state{color:var(--green);font-weight:700}
+.dhikr-body{direction:rtl;text-align:right;margin:14px 0;padding:12px 16px;border-inline-start:3px solid var(--gold);background:var(--white);border-radius:12px}
+.dhikr-body .basmala{font-size:clamp(19px,2.5vw,24px);line-height:2;margin:0 0 8px;color:var(--muted)}
+.dhikr-body .verse-text,.dhikr-body .dhikr-text{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;font-size:clamp(23px,3.2vw,32px);line-height:2.25;font-weight:500;margin:0;overflow-wrap:break-word}
+.dhikr-refs{display:flex;gap:14px;flex-wrap:wrap}
+.dhikr-refs a{font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.dhikr-reading .counter-controls{margin-top:14px}
+.dhikr-reading .counter-controls button{min-height:42px}
+.dhikr-reading .primary{width:auto}
+.dhikr-reading button:disabled,.adhkar-progress button:disabled{opacity:.65;cursor:default}
+.reading-count{min-width:65px;text-align:center;font-size:17px}
+html[data-theme="dark"] .dhikr-reading .primary{background:#286849;color:white;border-color:#47775b}
+@media(max-width:520px){.dhikr-body{padding:10px}.adhkar-progress{align-items:stretch}.adhkar-progress progress{flex-basis:100%}}
