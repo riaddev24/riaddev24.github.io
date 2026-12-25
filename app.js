@@ -227,6 +227,7 @@
     $(id).addEventListener("click", () => { calendarMode = mode; monthOffset = 0; renderMonth(); });
   }
   let dhikrProgress = read("salati.adhkarProgress", {});
+  const dhikrEntries = () => SalatiAdhkar.filter(entry => !entry.only || entry.only === adhkarMode);
   function ensureDhikrDay() {
     const day = PrayerCalc.dateParts(Date.now(),loc.zone).join("-");
     if (!dhikrProgress || dhikrProgress.day !== day ||
@@ -239,12 +240,13 @@
     return Math.max(0,Math.min(entry.count || 1,Math.floor(n)));
   }
   function updateDhikrSummary() {
-    const done = SalatiAdhkar.filter(e => readingCount(e) >= (e.count || 1)).length;
-    $("adhkarProgress").max = SalatiAdhkar.length;
+    const entries = dhikrEntries();
+    const done = entries.filter(e => readingCount(e) >= (e.count || 1)).length;
+    $("adhkarProgress").max = entries.length;
     $("adhkarProgress").value = done;
     $("adhkarProgress").setAttribute("aria-label",tr("progressLabel"));
-    $("adhkarProgressText").textContent = tr("progressLabel") + " · " + done + " / " + SalatiAdhkar.length;
-    $("nextDhikr").disabled = done === SalatiAdhkar.length;
+    $("adhkarProgressText").textContent = tr("progressLabel") + " · " + done + " / " + entries.length;
+    $("nextDhikr").disabled = done === entries.length;
   }
   function renderAdhkar() {
     ensureDhikrDay();
@@ -252,11 +254,13 @@
     $("morningTab").setAttribute("aria-pressed",String(morning));
     $("eveningTab").setAttribute("aria-pressed",String(!morning));
     const list = $("adhkarList"); list.replaceChildren();
-    for (const [index,entry] of SalatiAdhkar.entries()) {
+    for (const [index,entry] of dhikrEntries().entries()) {
       const card = document.createElement("article"); card.className = "dhikr-reading"; card.id = "dhikr-" + entry.key; card.tabIndex = -1;
       const head = document.createElement("div"); head.className = "dhikr-heading";
       const heading = document.createElement("h3");
-      heading.textContent = (index+1) + ". " + tr(entry.key === "periodDua" ? (morning?"morningDua":"eveningDua") : entry.key);
+      heading.textContent = (index+1) + ". " + (entry.key === "periodDua"
+        ? tr(morning ? "morningDua" : "eveningDua")
+        : entry.title[["ar","fr","en"].indexOf(settings.language)]);
       head.append(heading);
       const state = document.createElement("span"); state.className = "dhikr-state"; head.append(state); card.append(head);
       const body = document.createElement("div"); body.className = "dhikr-body"; body.lang = "ar"; body.dir = "rtl";
@@ -312,7 +316,7 @@
   }
   $("nextDhikr").addEventListener("click", () => {
     ensureDhikrDay();
-    const next = SalatiAdhkar.find(e => readingCount(e) < (e.count || 1));
+    const next = dhikrEntries().find(e => readingCount(e) < (e.count || 1));
     if (next) {
       const card = $("dhikr-" + next.key);
       if (card) { card.scrollIntoView({block:"start",behavior:"smooth"}); card.focus({preventScroll:true}); }
